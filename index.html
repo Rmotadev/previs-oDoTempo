@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previsão Real - Previsão do Tempo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i>
+                <h1>Previsão Real</h1>
+            </div>
+            <div class="theme-toggle">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="city-input" placeholder="Digite o nome da cidade...">
+                    <button id="search-btn">Buscar</button>
+                </div>
+                <button id="location-btn" class="location-btn">
+                    <i class="fas fa-location-dot"></i>
+                    Usar minha localização
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading Animation -->
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Carregando dados meteorológicos...</p>
+        </div>
+
+        <!-- Main Weather Card -->
+        <main class="main-weather" id="main-weather">
+            <div class="weather-card">
+                <div class="weather-header">
+                    <div class="location-info">
+                        <h2 id="city-name">São Paulo</h2>
+                        <p id="country">Brasil</p>
+                        <p id="date-time"></p>
+                    </div>
+                    <div class="weather-icon">
+                        <img id="weather-icon" src="" alt="Weather Icon">
+                    </div>
+                </div>
+
+                <div class="temperature-section">
+                    <div class="main-temp">
+                        <span id="temperature">25°</span>
+                        <div class="temp-unit">C</div>
+                    </div>
+                    <div class="weather-description">
+                        <p id="weather-desc">Parcialmente nublado</p>
+                        <p id="feels-like">Sensação térmica: <span>28°C</span></p>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-eye"></i>
+                        <div>
+                            <span class="detail-label">Visibilidade</span>
+                            <span class="detail-value" id="visibility">10 km</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-droplet"></i>
+                        <div>
+                            <span class="detail-label">Umidade</span>
+                            <span class="detail-value" id="humidity">65%</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i>
+                        <div>
+                            <span class="detail-label">Vento</span>
+                            <span class="detail-value" id="wind-speed">15 km/h</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-thermometer-half"></i>
+                        <div>
+                            <span class="detail-label">Pressão</span>
+                            <span class="detail-value" id="pressure">1013 hPa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Hourly Forecast -->
+        <section class="hourly-forecast">
+            <h3>Previsão por Hora</h3>
+            <div class="hourly-container" id="hourly-container">
+                <!-- Hourly items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- 5-Day Forecast -->
+        <section class="daily-forecast">
+            <h3>Próximos 5 Dias</h3>
+            <div class="daily-container" id="daily-container">
+                <!-- Daily items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Error Message -->
+        <div class="error-message" id="error-message">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>Não foi possível carregar os dados meteorológicos. Tente novamente.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
